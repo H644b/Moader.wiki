@@ -2,7 +2,9 @@
 
 - [Home](Home)
 - [Install / Linux / WSL / macOS](Installation)
+- [CivSwitch entrypoint](CivSwitch-Entrypoint)
 - [App and browser usage](Using-Moader)
+- [SD card layout](Using-Moader#sd-card-layout)
 - [Settings and Advanced](Using-Moader#settings)
 - [Debugging and screenshots](Using-Moader#debugging-and-screenshots)
 - [Troubleshooting](Troubleshooting)
@@ -16,4 +18,5 @@
 - [Maintaining](Maintaining)
 - [Contributing](Contributing)
 - [Credits and licenses](Credits-and-Licenses)
+- [kaiHEN modifications](kaiHEN-Modifications)
 - [Security](Security)

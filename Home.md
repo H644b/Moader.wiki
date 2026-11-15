@@ -14,11 +14,13 @@ Manage Switch 2 mods from your controller or a browser. Moader serves its web in
 | Guide | Covers |
 | --- | --- |
 | [Installation](Installation) | Downloads, Linux/WSL and macOS setup, once-per-boot backend installation and updates |
+| [CivSwitch entrypoint](CivSwitch-Entrypoint) | Existing Civ7 FS access, exact source profile, prerequisites and Moader validation status |
 | [Using Moader](Using-Moader) | Every controller shortcut, browser pairing, ZIP formats/limits, removal, Settings, Advanced and Credits |
 | [Troubleshooting](Troubleshooting) | Network/pairing problems, game names, pending changes, cache reloads, crashes and setup recovery |
 | [How Moader works](How-Moader-Works) | Console app, resident service, filesystem runtime, apply states and component lifetimes |
 | [Frequently asked questions](FAQ) | Quick answers about reboot, live changes, removal and game errors |
 | [Validation](Validation) | What was tested on hardware and what the host checks establish |
+| [kaiHEN modifications](kaiHEN-Modifications) | The four changed source files, complete patch, upstream base and shipped HEN hash |
 
 ## Interface previews
 
@@ -34,6 +36,6 @@ An enabled request and accepted routing are different from a visible game effect
 
 ## Project links
 
-[Download v0.1.0-dev.1](https://github.com/H644b/Moader/releases/tag/v0.1.0-dev.1) · [Report a problem](https://github.com/H644b/Moader/issues/new/choose) · [Ask a question](https://github.com/H644b/Moader/discussions) · [Source code](https://github.com/H644b/Moader)
+[Download v0.1.0-dev.2](https://github.com/H644b/Moader/releases/tag/v0.1.0-dev.2) · [Report a problem](https://github.com/H644b/Moader/issues/new/choose) · [Ask a question](https://github.com/H644b/Moader/discussions) · [Source code](https://github.com/H644b/Moader)
 
 Contributors: [Building](Building), [Maintaining](Maintaining), [Contributing](Contributing), [Security](Security), [Credits and licenses](Credits-and-Licenses).

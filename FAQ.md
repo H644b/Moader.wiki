@@ -8,6 +8,18 @@ Use the direct kurumuz ns2jb route on Linux or WSL. macOS users can choose ns2jb
 
 Backend installation uses a fresh verified held FS session once per boot. After installation, upload, enable, disable and removal use the resident service. A console reboot needs fresh backend setup; it does not erase your library.
 
+## Can Civilization VII provide FS access?
+
+Yes. CivSwitch has an upstream FS route. Moader's separate integration has an exact source profile and validation limits; see [CivSwitch entrypoint](CivSwitch-Entrypoint). Loader readiness on port 9026 alone is not FS readiness, and another fork's session is not interchangeable.
+
+## Where do mods go on SD?
+
+Use `/moader/library/TITLE_ID/mod-folder/romfs/`, with a lowercase Title ID and lowercase `romfs`. Each mod has its own folder. Browser ZIP uploads create this structure automatically. See [SD card layout](Using-Moader#sd-card-layout).
+
+## How is kaiHEN modified?
+
+Moader publishes the complete four-file HEN patch, upstream revision and shipped hash. The [kaiHEN modification disclosure](kaiHEN-Modifications) explains the pending-launch fix and read-only trace query, separately from Moader's resident service and filesystem runtime.
+
 ## Can I close Moader while playing?
 
 Yes, with the resident backend running. Press **+** to return to hbmenu; the independent service keeps the browser available. In foreground mode the listener belongs to the app and closes with it.
