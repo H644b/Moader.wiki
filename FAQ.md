@@ -1,0 +1,41 @@
+# Frequently asked questions
+
+## Do I need a Mac?
+
+Use the direct kurumuz ns2jb route on Linux or WSL. macOS users can choose ns2jb or mac2jb. Both routes use the same precompiled Moader backend kit. [Installation](Installation) covers the host prerequisites and WSL networking.
+
+## Do I need FS access every time I toggle a mod?
+
+Backend installation uses a fresh verified held FS session once per boot. After installation, upload, enable, disable and removal use the resident service. A console reboot needs fresh backend setup; it does not erase your library.
+
+## Can I close Moader while playing?
+
+Yes, with the resident backend running. Press **+** to return to hbmenu; the independent service keeps the browser available. In foreground mode the listener belongs to the app and closes with it.
+
+## Why is the game unchanged after enabling a mod?
+
+Read the apply state. A request may still be Pending, or a game may have cached its content. Same-sized replacements of existing loose files can affect later reads. New/resized files, images and executable changes can need new mounts or a game relaunch. [Apply requirements](How-Moader-Works#what-can-change-while-a-game-runs) explain the differences.
+
+## Is live changing actually tested?
+
+One equal-sized Mario Kart 8 Deluxe course-preview texture changed through enable, disable, re-enable and removal while the same game remained running. Its cached preview refreshed after a race, quitting to the main menu and reopening course selection. This establishes that workflow, rather than every game or mod type. [Validation](Validation).
+
+## Does Remove erase the mod's files immediately?
+
+Removal hides the entry and updates routing. Payloads stay available for older open filesystem objects and recovery. It is recoverable library removal, not an immediate disk purge. Avoid manually deleting retained payloads during the active boot.
+
+## Does a game crash require another FS setup?
+
+A game-only error is expected to leave the separate backend available. If the browser still connects, disable/remove the offending mod and relaunch the game. Deliberate crash recovery has not been hardware-tested. An FS/HEN/system failure or console reboot can invalidate the backend. [Crash recovery](Troubleshooting#a-mod-caused-a-software-error-or-game-crash).
+
+## Can I show game names instead of Title IDs?
+
+Open **Settings → Show game names**. Missing names fall back to the real Title ID; details always retain the ID. The display preference does not change which game receives a mod.
+
+## Where is the pairing code?
+
+Turn Web ON with **Y**, then press **ZR**. Enter all six digits, including leading zeros, at the displayed address. Keep the code private. Use the listener on a trusted local network.
+
+## How do I report a problem?
+
+Start with [Troubleshooting](Troubleshooting#reporting-a-problem). Include the release, steps, exact error/apply state, and whether content or the game was reopened. Remove pairing values, session commands, personal paths and network details from excerpts. Do not upload game assets, firmware, keys or saves.

@@ -1,1 +1,39 @@
-Moader user guide
+# Moader user guide
+
+Manage Switch 2 mods from your controller or a browser. Moader serves its web interface directly from the Switch, with a six-digit pairing code and no cloud account.
+
+## Start here
+
+1. **[Install Moader](Installation)** — choose the kurumuz ns2jb route on Linux/WSL, or ns2jb/mac2jb on macOS. The precompiled backend kit needs no compiler.
+2. **[Learn the controls](Using-Moader#controller-controls)** — navigate the app, open Settings and turn the web interface on.
+3. **[Connect a browser](Using-Moader#connect-a-browser)** — open the displayed Switch address and pair.
+4. **[Import your first mod](Using-Moader#upload-your-first-mod)** — select the correct game Title ID, upload a ZIP, then enable it and read its apply state.
+
+## Find what you need
+
+| Guide | Covers |
+| --- | --- |
+| [Installation](Installation) | Downloads, Linux/WSL and macOS setup, once-per-boot backend installation and updates |
+| [Using Moader](Using-Moader) | Every controller shortcut, browser pairing, ZIP formats/limits, removal, Settings, Advanced and Credits |
+| [Troubleshooting](Troubleshooting) | Network/pairing problems, game names, pending changes, cache reloads, crashes and setup recovery |
+| [How Moader works](How-Moader-Works) | Console app, resident service, filesystem runtime, apply states and component lifetimes |
+| [Frequently asked questions](FAQ) | Quick answers about reboot, live changes, removal and game errors |
+| [Validation](Validation) | What was tested on hardware and what the host checks establish |
+
+## Interface previews
+
+| Console app | Browser |
+| --- | --- |
+| ![Console workbench](https://raw.githubusercontent.com/H644b/Moader/main/docs/images/native-workbench.png) | ![Browser workbench](https://raw.githubusercontent.com/H644b/Moader/main/docs/images/web-workbench.png) |
+
+These are synthetic sample libraries rendered by the actual interfaces, rather than game or device captures. [Image provenance](https://github.com/H644b/Moader/blob/main/docs/images/README.md).
+
+## Before expecting an in-game change
+
+An enabled request and accepted routing are different from a visible game effect. Supported later file reads can change live, but a game may keep an asset in memory until a scene reload. Executable changes require a game relaunch. The running backend lasts until the console reboots; the saved library and preferences remain on SD.
+
+## Project links
+
+[Download v0.1.0-dev.1](https://github.com/H644b/Moader/releases/tag/v0.1.0-dev.1) · [Report a problem](https://github.com/H644b/Moader/issues/new/choose) · [Ask a question](https://github.com/H644b/Moader/discussions) · [Source code](https://github.com/H644b/Moader)
+
+Contributors: [Building](Building), [Maintaining](Maintaining), [Contributing](Contributing), [Security](Security), [Credits and licenses](Credits-and-Licenses).
