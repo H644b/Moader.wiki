@@ -36,6 +36,6 @@ An enabled request and accepted routing are different from a visible game effect
 
 ## Project links
 
-[Download v0.1.0-dev.2](https://github.com/H644b/Moader/releases/tag/v0.1.0-dev.2) · [Report a problem](https://github.com/H644b/Moader/issues/new/choose) · [Ask a question](https://github.com/H644b/Moader/discussions) · [Source code](https://github.com/H644b/Moader)
+[Download v0.1.0-dev.3](https://github.com/H644b/Moader/releases/tag/v0.1.0-dev.3) · [Report a problem](https://github.com/H644b/Moader/issues/new/choose) · [Ask a question](https://github.com/H644b/Moader/discussions) · [Source code](https://github.com/H644b/Moader)
 
 Contributors: [Building](Building), [Maintaining](Maintaining), [Contributing](Contributing), [Security](Security), [Credits and licenses](Credits-and-Licenses).
