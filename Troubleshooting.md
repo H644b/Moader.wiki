@@ -4,11 +4,13 @@ Start with the message in Moader's **ZL debug view** or browser debug panel. Not
 
 ## The library lags or temporarily disappears
 
-Update both the app and running resident to **v0.1.0-dev.4** using the [update instructions](Installation#updating). This version keeps cached complete inventories available during import and removes recursive payload scans from ordinary state polling. A busy import rejects another library change with an explanation.
+The v0.1.1 release includes the v0.1.0-dev.4 inventory fixes; its game-exit crash remains unresolved. Keep app and resident versions matched using the [update instructions](Installation#updating). These fixes keep cached complete inventories available during import and remove recursive payload scans from ordinary state polling. A busy import rejects another library change with an explanation.
 
 If an SD scan fails, the last complete list remains visible with a separate inventory warning. Check SD access, then use **Refresh** in the browser. The resident also retries in its background loop. A successful empty list and an unreadable library are different states; do not erase library folders or saved preferences to troubleshoot an unreadable scan.
 
 ## Game unavailable or a missing cartridge
+
+If dev.4 reports **“The base game Program is unavailable”** with the correct Z-A cartridge inserted, that version adds an installed-content requirement after its card check. The dev.5 correction uses repeated matching-card observations for physical copies. Install the matched updated app/resident; selecting Digital just to suppress the error defeats the physical-presence policy. The card still needs to match, and failed or changing card queries remain blocked.
 
 Select the game and open **Settings → Game copy**. Cartridge and game-key copies require a positively matching inserted card. Downloaded update or key-card data alone does not establish that the game is available without its card. Choose Digital only for a real card-independent copy; this is your selection, not Moader verifying ownership.
 
@@ -128,3 +130,11 @@ Follow the release's supported recovery instructions. Backend installation needs
 - A small, sanitized diagnostic excerpt or screenshot when useful.
 
 Remove pairing codes, session commands, network addresses, personal paths and credentials before posting. Do not attach game files, proprietary textures or saves. Describe the mod type and relevant behavior instead.
+
+## Reload progress or a lost connection during reload
+
+The protocol-7 patch adds **Settings → Advanced → Reload Moader service**. The listener closes while its process restarts. Wait for the app to reconnect, then reconnect your browser. A timeout is an unknown outcome, not proof of cancellation. Use the displayed status and save diagnostics; do not start a second writer or repeatedly submit a command after a quarantined result. [Reload guide](Plugin-Reload).
+
+## Installation stops during Loader restoration
+
+Keep the terminal's saved installation journal. A memory timeout does not prove the native request stopped. Do not repeat the installation, run cleanup commands, or reuse that RPC session. If the console is frozen, hold POWER for 12 seconds to turn it off, then power on normally. A new installation requires a newly acquired FS session after recovery. This development branch's Loader-restoration correction still needs console validation; see [Validation](Validation) for the recorded failure and current scope.

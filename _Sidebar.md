@@ -1,6 +1,8 @@
 **Moader**
 
 - [Home](Home)
+- [v0.1.1 release notes](Release-v0.1.1)
+- [Changelog](Changelog)
 - [Install / Linux / WSL / macOS](Installation)
 - [CivSwitch entrypoint](CivSwitch-Entrypoint)
 - [App and browser usage](Using-Moader)
