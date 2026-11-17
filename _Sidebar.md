@@ -1,7 +1,8 @@
 **Moader**
 
 - [Home](Home)
-- [v0.1.1 release notes](Release-v0.1.1)
+- [v0.1.2 release notes](Release-v0.1.2)
+- [v0.1.1 release notes (historical)](Release-v0.1.1)
 - [Changelog](Changelog)
 - [Install / Linux / WSL / macOS](Installation)
 - [CivSwitch entrypoint](CivSwitch-Entrypoint)

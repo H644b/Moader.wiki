@@ -18,7 +18,7 @@ Use `/moader/library/TITLE_ID/mod-folder/romfs/`, with a lowercase Title ID and 
 
 ## How is kaiHEN modified?
 
-Moader publishes the complete kaiHEN source patch, upstream revision and shipped HEN/bootstrap hashes. The [kaiHEN modification disclosure](kaiHEN-Modifications) explains the pending-launch fix, read-only trace query and cooperative plugin reload, separately from Moader's FS hook. [Reload instructions](Plugin-Reload).
+Moader publishes the complete kaiHEN source patch, upstream revision and shipped HEN/bootstrap hashes. The [kaiHEN modification disclosure](kaiHEN-Modifications) explains the read-only trace query and cooperative plugin reload, separately from Moader's FS hook. [Reload instructions](Plugin-Reload).
 
 ## Can I close Moader while playing?
 
@@ -36,11 +36,9 @@ One equal-sized Mario Kart 8 Deluxe course-preview texture changed through enabl
 
 Removal hides the entry and updates routing. Payloads stay available for older open filesystem objects and recovery. It is recoverable library removal, not an immediate disk purge. Avoid manually deleting retained payloads during the active boot.
 
-## Does a game crash require another FS setup?
+## Does a game error require another FS setup?
 
-A game-only error is expected to leave the separate backend available. If the browser still connects, disable/remove the offending mod and relaunch the game. Deliberate crash recovery has not been hardware-tested. An FS/HEN/system failure or console reboot can invalidate the backend. [Crash recovery](Troubleshooting#a-mod-caused-a-software-error-or-game-crash).
-
-The v0.1.1 host-exit/next-game issue has produced a system fatal before invoking Reload. It remains unresolved; see [release notes](Release-v0.1.1) and [Validation](Validation).
+A game-only error is expected to leave the separate backend available. If the browser still connects, disable/remove the offending mod and relaunch the game. Recovery after a forced game error has not been hardware-tested. An FS/HEN/system failure or console reboot can invalidate the backend. [Software-error recovery](Troubleshooting#a-mod-caused-a-software-error).
 
 ## Can I show game names instead of Title IDs?
 

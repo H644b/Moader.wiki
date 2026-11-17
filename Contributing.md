@@ -54,7 +54,7 @@ The scanner flags likely private material and reports filenames/reasons only. It
 
 Include release version, console/firmware and kaiHEN versions if known, mod layout, actions taken, native result/generation and the observed game effect. State whether content was reopened, the game was closed or the console rebooted. Leave unknown values unknown. A screenshot should show only the relevant UI and have pairing/network/account details removed.
 
-The bounded MK8 course-preview test passed enable, disable, re-enable and recoverable removal while the game stayed running. Its preview required a race → quit to main menu → reopen course selection; returning only to character selection did not refresh it. This does not establish universal cache invalidation or compatibility with arbitrary assets. The privileged runtime is current-boot work and does not survive a console reboot. Forced crashes and crash recovery have not been hardware-tested.
+The bounded MK8 course-preview test passed enable, disable, re-enable and recoverable removal while the game stayed running. Its preview required a race → quit to main menu → reopen course selection; returning only to character selection did not refresh it. This does not establish universal cache invalidation or compatibility with arbitrary assets. The privileged runtime is current-boot work and does not survive a console reboot. Recovery after forced termination has not been hardware-tested.
 
 No original-content hash or one-open-file O→M→O hash experiment is required to submit a useful compatibility report. Do not acquire or redistribute original game data for an issue. Record visible behavior and the native messages actually available.
 
