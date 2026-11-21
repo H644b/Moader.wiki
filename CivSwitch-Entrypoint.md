@@ -1,5 +1,5 @@
-# CivSwitch as a Moader entrypoint
+# CivSwitch (experimental)
 
-[Read the current guide in the Moader repository](https://github.com/H644b/Moader/blob/main/docs/CIV7.md).
+This method uses **Civilization VII** and a Mac or Linux computer. Moader installation through CivSwitch still needs verification on a console.
 
-[Compare setup methods](Installation#start-the-backend-for-this-boot) · [Check your installation](Installation#check-your-installation)
+[Choose another setup](Installation#start-the-backend-for-this-boot) or see [what has been tested](Validation#experimental-civswitch-integration).
