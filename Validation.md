@@ -122,7 +122,7 @@ No direct Linux/WSL console acquisition or installation, WSL LAN/firewall config
 
 ## Experimental CivSwitch integration
 
-Civilization VII FS access and Civ7 HEN startup are reported by the [reviewed upstream projects](CivSwitch-Entrypoint#reviewed-source-revisions). Those are upstream results, distinct from Moader's hardware evidence above.
+Civilization VII FS access and Civ7 HEN startup are reported by the upstream projects cited in the [CivSwitch guide](CivSwitch-Entrypoint). Those are upstream results, distinct from Moader's hardware evidence above.
 
 The initial Moader profile is `civ7-s8n`, pinned to s8n commit `51a804cbce09216e1a42e65929644fd436b4c8bf`. HerXayah and mac2jb CivSwitch runs are not admitted by the initial pin.
 
