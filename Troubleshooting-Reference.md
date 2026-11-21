@@ -4,7 +4,7 @@ Press **ZL** in Moader, or open **Settings → Advanced → Current session** in
 
 ## Browser or app connection
 
-- **Moader is missing from hbmenu.** Check that the file is at `switch/Moader.nro` on the SD card. Extract the console ZIP before copying. [Copy the console app](Installation#copy-or-update-the-console-app)
+- **Moader is missing from hbmenu.** Check that the app is at `/switch/Moader.nro`. The required matching plugin belongs at `/kaihen/plugins/moader.nso`. Extract the ZIP before copying. [Install the app and plugin](Installation#copy-or-update-the-console-app)
 - **The page won't load.** Press **ZR** for **Connection**. If the web listener is off, select **Start listener**. Enter the displayed address on a device on the same local network. If you changed the port, restart the listener first. [Browser pairing](Usage-Reference#connect-a-browser)
 - **Pairing fails.** Enter all six digits, including leading zeros. After repeated failures, wait 30 seconds before trying again.
 - **The page stops when I close Moader.** The app may be hosting the listener in foreground mode. To keep the page available during play, [set up the backend for this boot](Installation#start-the-backend-for-this-boot).

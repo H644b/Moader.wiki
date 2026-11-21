@@ -16,7 +16,7 @@ flowchart LR
     Runtime -->|Supported file reads| Game[Game]
 ```
 
-The browser assets are hosted on the Switch. There is no cloud service in the management path. If the resident service is absent, the app can host a foreground library/web interface instead; closing that app closes its listener. Copying the NRO alone does not install the resident process or FS hooks. See [Installation](Installation).
+Install both the console app and its matching resident plugin. The browser assets are hosted on the Switch. There is no cloud service in the management path. If the installed resident plugin is not running, the app can host a foreground library/web interface instead; closing that app closes its listener. Copying the NRO alone does not install the resident process or FS hooks. See [Installation](Installation).
 
 ## A request is not yet a game effect
 

@@ -1,28 +1,65 @@
-# Install Moader
+# Installing Moader
 
+Moader has two required files. `Moader.nro` is the app you open from the homebrew menu. `moader.nso` is the resident plugin that manages your mods while the app is closed. Install both from the same release.
+
+## Requirements
+
+- A Switch 2 and its SD card.
+- A computer that can extract ZIP files and copy files to the card.
+- Access to **hbmenu** (the homebrew menu), or one of the [first-time setup methods](#first-time-setup) below.
+
+## 1. Choose a download
+
+| Your setup | Download |
+| --- | --- |
+| You already have a homebrew setup and want to install or update Moader. | [Moader-v3.0.0.zip](https://github.com/H644b/Moader/releases/download/v3.0.0/Moader-v3.0.0.zip) contains the app and plugin. |
+| You're setting up Moader for in-game mods for the first time. | [Moader-backend-v3.0.0.zip](https://github.com/H644b/Moader/releases/download/v3.0.0/Moader-backend-v3.0.0.zip) includes the app, plugin and setup files. Start with [First-time setup](#first-time-setup). |
+
+## 2. Install Moader
+
+<a name="app-only"></a>
 <a name="copy-or-update-the-console-app"></a>
 
-## App only
+### Install the app and plugin
 
-1. Unzip the [app download](https://github.com/H644b/Moader/releases/download/v3.0.0/Moader-v3.0.0.zip).
-2. Close Moader. Copy `switch/Moader.nro` to `switch/` on your SD card.
-3. Open **hbmenu** (homebrew menu), then **Moader**.
+1. Extract the app ZIP on your computer. Close Moader if it is running.
+2. Copy **both** files to the SD card, keeping the folder layout from the ZIP. The paths below start at the top of the card.
 
+   | Required file | Destination on the SD card |
+   | --- | --- |
+   | Console app (`Moader.nro`) | `/switch/Moader.nro` |
+   | Resident plugin (`moader.nso`) | `/kaihen/plugins/moader.nso` |
+
+3. Return the card to the Switch and open **Moader** from **hbmenu**.
+
+<a name="play-with-mods"></a>
 <a name="start-the-backend-for-this-boot"></a>
 
-## Play with mods
+### First-time setup
 
-Pick a method. The [backend kit](https://github.com/H644b/Moader/releases/download/v3.0.0/Moader-backend-v3.0.0.zip) includes the app.
+The backend makes your enabled mods available to games. Extract the backend kit **on your computer**. Choose the guide below for the game you use to start Moader. In the published v3.0.0 download, `START_HERE.txt` lists the guides included in the kit.
 
-- [SmileBASIC](SmileBASIC) — Mac, Linux or Windows with WSL2.
-- [Seedsow on-console (standalone)](Seedsow-Standalone) — computer once. Needs your own matching filesystem capture.
-- [Seedsow Lullaby, PC-driven](Seedsow-Demo) — computer each full reboot.
-- [CivSwitch (experimental)](CivSwitch-Entrypoint) — Mac or Linux.
+| Setup method | What you need |
+| --- | --- |
+| [SmileBASIC](SmileBASIC) | A Mac, Linux PC or Windows PC with WSL2 after each full reboot. |
+| [Seedsow on-console (standalone)](Seedsow-Standalone) | A computer once to prepare the SD card and profile save. Later boots run on the Switch. In-game mods require a matching filesystem capture from your own setup. |
+| [Seedsow Lullaby, PC-driven](Seedsow-Demo) | An Apple Silicon Mac, x86-64 Linux PC or Windows PC with x86-64 WSL2 after each full reboot. |
+| [CivSwitch (experimental)](CivSwitch-Entrypoint) | A Mac or Linux PC and Civilization VII. This route still needs console verification. |
 
-## Check your installation
+When setup finishes, check that both files are at the SD paths above. Then open **Moader** from **hbmenu**.
 
-Press the left stick. Open **Settings → Advanced → Runtime details**. **Runtime connection** should say **Connected**. [Add a mod](Using-Moader#upload-your-first-mod).
+<a name="check-your-installation"></a>
+
+## 3. Verify the installation
+
+Moader opens to **Game library**. An empty library is normal before you add a mod.
+
+To check in-game support, press the left stick and open **Settings → Advanced → Runtime details**. **Runtime connection** should say **Connected**. If it says **Disconnected** after a full reboot, start your setup method for this boot and check again.
+
+To install your first mod, [pair a browser](Using-Moader#connect-a-browser), then [upload the mod ZIP](Using-Moader#upload-your-first-mod).
 
 ## Updating
 
-Replace the app. Keep `moader/`. [Update the resident service](Plugin-Reload#use-it) if needed.
+Finish any uploads, close Moader and replace **both** files with the pair from the new release. Keep the `moader/` folder on the SD card. It holds your library and settings. If the resident service is already running and supports reload, [reload it from Settings](Plugin-Reload#use-it) to activate the new plugin.
+
+[Troubleshoot installation or connection problems](Troubleshooting#browser-or-app-connection)

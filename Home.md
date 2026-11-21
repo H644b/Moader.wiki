@@ -1,7 +1,14 @@
 # Moader user guide
 
-1. [Install Moader](Installation) or open the [SmileBASIC guide](SmileBASIC).
-2. [Pair a phone or computer](Using-Moader#connect-a-browser).
-3. [Add your first mod](Using-Moader#upload-your-first-mod).
+Moader manages Switch 2 mods from your controller or a paired browser.
 
-[Install from an SD card](Mod-Files) · [Controls and settings](Controls) · [Fix a problem](Troubleshooting) · [Quick answers](FAQ)
+## Installation
+
+[Install Moader](Installation) covers requirements, downloads, SD card paths and first launch. Install the console app and resident plugin together. For in-game mods, [choose your setup method](Installation#first-time-setup) or go straight to the [SmileBASIC guide](SmileBASIC).
+
+## Using Moader
+
+- [Pair a browser and upload your first mod](Using-Moader#connect-a-browser).
+- [Browse games and manage installed mods](Using-Moader).
+- [Install a mod from the SD card](Mod-Files).
+- [Troubleshoot problems](Troubleshooting).
