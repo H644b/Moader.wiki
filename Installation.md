@@ -1,67 +1,138 @@
-# Installing Moader
+# Install Moader
 
-Moader has two required files. `Moader.nro` is the app you open from the homebrew menu. `moader.nso` is the resident plugin that manages your mods while the app is closed. Install both from the same release.
+This guide describes the matched v0.1.2 downloads. Read the [release notes](Release-v0.1.2) for download choices and the [validation scope](Validation) for the boundaries of the recorded checks.
 
-## Requirements
-
-- A Switch 2 and its SD card.
-- A computer that can extract ZIP files and copy files to the card.
-- Access to **hbmenu** (the homebrew menu), or one of the [first-time setup methods](#first-time-setup) below.
-
-## 1. Choose a download
-
-| Your setup | Download |
+| Situation | What to do |
 | --- | --- |
-| You already have a homebrew setup and want to install or update Moader. | [Moader-v3.0.0.zip](https://github.com/H644b/Moader/releases/download/v3.0.0/Moader-v3.0.0.zip) contains the app and plugin. |
-| You're setting up Moader for in-game mods for the first time. | [Moader-backend-v3.0.0.zip](https://github.com/H644b/Moader/releases/download/v3.0.0/Moader-backend-v3.0.0.zip) includes the same app and plugin plus the files for your [setup method](#first-time-setup). |
+| Matching Moader resident backend is already running this boot | Copy/update the console app |
+| You need the resident service and game-file routing | Choose either backend route below |
+| The console rebooted | Obtain a new verified held FS session and set up this boot's backend |
 
-## 2. Install Moader
+The precompiled host kit works through Python/Node; end users do not need an SDK or to compile HEN. Source SDK rebuilds are a separate [Apple Silicon macOS workflow](Building#build-from-a-clean-source-checkout). See the [short glossary](https://github.com/H644b/Moader/blob/main/README.md#supported-setup) for kaiHEN, hbmenu and FS.
 
-If you downloaded the backend kit for a new setup, go straight to [your method](#first-time-setup). Each method guide includes its own installation steps.
+## Copy or update the console app
 
-<a name="app-only"></a>
-<a name="copy-or-update-the-console-app"></a>
+1. Download [Moader-v0.1.2.zip](https://github.com/H644b/Moader/releases/download/v0.1.2/Moader-v0.1.2.zip).
+2. Close the Moader app before replacing it.
+3. Copy `switch/Moader.nro` to the SD card's `switch/` folder by your usual SD/FTP method.
+4. Open **Moader** from hbmenu.
 
-### Install the app and plugin
+If the matching resident service is running, the app connects to it. Otherwise it can host a foreground library/web interface, which stops when the app closes. An NRO copy does not install FS hooks or start a resident process. Copying the included `kaihen/plugins/moader.nso` only stages a plugin; it does not hot-reload a running service.
 
-1. Extract the ZIP you chose on your computer. Close Moader if it is running.
-2. Copy **both** files to the SD card. The app ZIP already uses the layout shown below. In the backend kit, find both files inside the extracted `dist/` folder. Create the destination folders on the card if needed.
+## Start the backend for this boot
 
-   | Required file | Destination on the SD card |
-   | --- | --- |
-   | Console app (`Moader.nro`) | `/switch/Moader.nro` |
-   | Resident plugin (`moader.nso`) | `/kaihen/plugins/moader.nso` |
+Download and extract [Moader-backend-v0.1.2.zip](https://github.com/H644b/Moader/releases/download/v0.1.2/Moader-backend-v0.1.2.zip). Use the outer folder containing `tools/` and `START_HERE.txt`. The kit includes the matched precompiled patched HEN, Moader binaries and source. First-use preparation downloads the pinned official kaiHEN archive and ns2jb source; internet access is needed then.
 
-3. Return the card to the Switch. If your backend is running, open **Moader** from **hbmenu** and [verify the installation](#check-your-installation). For a new setup, continue below.
+Choose **one** route. Both end by printing Moader's privileged installation command. Preparation never acquires FS or contacts the Switch. The final installer qualifies the actual held run and FS code/ABI before native work; a failure is not permission to bypass its guards.
 
-<a name="play-with-mods"></a>
-<a name="start-the-backend-for-this-boot"></a>
+| Route | Host requirements | Session source |
+| --- | --- | --- |
+| A: direct ns2jb | Native Linux/macOS Node **24**, Python **3.10+**; Git to clone/checkout upstream | kurumuz ns2jb `run.cjs --rpc` |
+| B: mac2jb | macOS, Python **3.10+**, exact mac2jb-bundled Node **24** | Fresh mac2jb verified FS session |
 
-### First-time setup
+WSL2 users must complete [networking preparation](#wsl2-networking-before-acquisition) **before** Route A. Use Linux Node and two terminals in the **same WSL distro**; do not use `node.exe`, Windows run paths or a Windows terminal outside that distro for preparation/install.
 
-The backend makes your enabled mods available to games. Choose the guide for the game you use to start homebrew. Each guide lists its prerequisites, SD files and connection check. Computer-side reference material is in the [developer docs](Developer-Docs).
+The direct route is documented from pinned source/helper contracts. No new Linux/WSL device verification is claimed here; the published real-console validation used macOS/mac2jb. Use upstream requirements for console/application compatibility; a stock-console installer is not included. CivSwitch uses the separate experimental profile below.
 
-| Setup method | What you need |
-| --- | --- |
-| [SmileBASIC](SmileBASIC) | A Mac, Linux PC or Windows PC with WSL2 after each full reboot. |
-| [Seedsow on-console (standalone)](Seedsow-Standalone) | A computer once to prepare the SD card and profile save. Later boots run on the Switch. In-game mods require a matching filesystem capture from your own setup. |
-| [Seedsow Lullaby, PC-driven](Seedsow-Demo) | An Apple Silicon Mac, x86-64 Linux PC or Windows PC with x86-64 WSL2 after each full reboot. |
-| [CivSwitch (experimental)](CivSwitch-Entrypoint) | A Mac or Linux PC and Civilization VII. This route still needs console verification. |
+## Experimental CivSwitch route
 
-After a full reboot, start your chosen backend again. The app, plugin and installed mods stay on the SD card.
+Civilization VII FS access exists upstream. Moader's initial experimental profile is **`civ7-s8n`**, restricted to `s8n/civ7-fs-kaihen` commit `51a804cbce09216e1a42e65929644fd436b4c8bf`. Host tests pass; **no Moader Civ7 console installation is claimed**. This is separate from the two SmileBASIC routes below and from modding Civilization VII itself.
 
-<a name="check-your-installation"></a>
+Follow the [CivSwitch guide](CivSwitch-Entrypoint#experimental-setup) for prerequisites, source fetch, FS-only acquisition and profile-aware local preparation. If you already hold a current admitted s8n FS-only session, keep it open for qualification rather than acquiring again. HerXayah and mac2jb CivSwitch sessions require their own admitted profile; do not pass them under the s8n pin. The ordinary TCP9026 loader state or already-running upstream HEN is not the required FS-only starting state.
 
-## 3. Verify the installation
+## Route A: Linux/WSL or macOS with ns2jb
 
-Moader opens to **Game library**. An empty library is normal before you add a mod.
+### Terminal 1: obtain a held, verified FS session
 
-To check in-game support, press the left stick and open **Settings → Advanced → Runtime details**. **Runtime connection** should say **Connected**. If it says **Disconnected** after a full reboot, start your setup method for this boot and check again.
+Install native Node **24**, Python **3.10+**, and Git using your host's normal package tools. Check `node --version` and `python3 --version`; Node must report v24. Git is needed only to obtain this pinned upstream checkout:
 
-To install your first mod, [pair a browser](Using-Moader#connect-a-browser), then [upload the mod ZIP](Using-Moader#upload-your-first-mod).
+```sh
+git clone https://gitlab.com/kurumuz/ns2jb ns2jb
+cd ns2jb
+git checkout --detach 28f03b5895e5569d8fbc35cbed84906b8f0a65b2
+```
+
+Read that checkout's [pinned README and one-time SmileBASIC setup](https://gitlab.com/kurumuz/ns2jb/-/blob/28f03b5895e5569d8fbc35cbed84906b8f0a65b2/README.md#one-time-setup). Follow its current console/application prerequisites; Moader does not replace the upstream entry setup.
+
+Replace `YOUR_PC_LAN_IPV4` with the computer IPv4 that the Switch can reach **and the host can bind**, then run:
+
+```sh
+node run.cjs --rpc YOUR_PC_LAN_IPV4
+```
+
+Follow upstream's printed SmileBASIC steps and the fresh `V=START(...)` line. The bootstrap's expected **Out of memory** message is described upstream. Wait for **4/4 verified**, the held RPC/FS-ready message and the newly printed run folder. **Keep Terminal 1, SmileBASIC and the computer awake/open** through Moader installation.
+
+Use `run.cjs --rpc`, **not `hen.cjs` first**: Moader's combined installer performs the HEN bootstrap later. A normal run without `--rpc` closes its endpoint after checks. Do not automate acquisition retries or repeat uncertain native operations.
+
+### Terminal 2: prepare Moader locally
+
+Open another terminal in the extracted **Moader host-kit folder**, not the ns2jb checkout. On WSL both terminals must be inside the same distro. Replace the run-folder placeholder with Terminal 1's actual newly printed folder; the example is not a reusable session:
+
+```sh
+cd "YOUR_EXTRACTED_KIT_FOLDER"
+python3 tools/install-from-rpc.py --prepare \
+  --run-dir "/path/to/ns2jb/runs/<actual-run>" \
+  --node "$(command -v node)"
+```
+
+The selected Node must be the same native Node 24 used for Terminal 1. This route does **not** require mac2jb. Continue with [review and install once](#review-and-install-once).
+
+## Route B: macOS with mac2jb
+
+Use the [official mac2jb requirements and entry instructions](https://github.com/cpypwn/mac2jb#readme) to obtain a **fresh verified current-boot FS session**. Close foreground Moader first. Keep **SmileBASIC and the mac2jb host open** through installation. Python 3.10+ is required; the helper preserves the exact bundled Node 24 from the status command.
+
+Open Terminal in the extracted host-kit folder: type `cd `, drag that folder into Terminal and press Return. Alternatively use `cd "YOUR_EXTRACTED_KIT_FOLDER"`, replacing the placeholder.
+
+Copy the **entire newly generated four-argument mac2jb status command**, preserving quoted paths. In macOS's default zsh, run:
+
+```sh
+read -r "MOADER_STATUS_COMMAND?Paste the full mac2jb status command: "
+python3 tools/install-from-rpc.py --prepare --status-command "$MOADER_STATUS_COMMAND"
+```
+
+Paste the full status command at the prompt. The pasted script is not executed and no shell `eval` is used. If using bash, replace the first line with `read -r -p 'Paste the full mac2jb status command: ' MOADER_STATUS_COMMAND`.
+
+## Review and install once
+
+For **either** route, `--prepare` downloads missing pinned inputs, validates the kit and Node, creates a unique local installer snapshot and prints one exact installation command. **It does not contact the Switch or install anything on it.**
+
+Inspect the printed command: it must use the intended Node 24, kit, newly prepared snapshot and the fresh held session. Then **copy and run that exact printed command once**. This is the **privileged installation** step. Keep Terminal 1/mac2jb and SmileBASIC open; do not run a second acquisition, bootstrap HEN separately, substitute a different snapshot or edit proof flags.
+
+If installation fails, times out or reports uncertainty, stop and preserve its report. A native operation may already have completed; do not retry the same command. Follow [setup recovery](Troubleshooting#backend-setup-failed-or-timed-out). A completed bootstrap retires the old diagnostic installation context; its command/handles are not reusable.
+
+After success, use the supported kaiHEN hbmenu entry procedure and open **Moader**. Check the connected runtime and native startup/routing lines in Advanced/Debug. If the web listener is off press **Y**; **ZR** gives its URL/code. Pair the browser, then **+** can close the app while resident web stays available. [Full usage](Using-Moader).
+
+Backend setup is **once per boot**, not part of everyday upload/enable/disable/removal. Saved preferences/library persist on SD; running backend state does not survive a console reboot. NRO/NSO copies alone do not replace running FS hooks or a resident service.
+
+## WSL2 networking before acquisition
+
+Microsoft documents mirrored networking on **Windows 11 22H2+**; it enables LAN access to WSL. Before any held run, configure Windows `%UserProfile%\.wslconfig`:
+
+```ini
+[wsl2]
+networkingMode=mirrored
+```
+
+Apply it with `wsl --shutdown` in Windows, then reopen the distro. This stops WSL processes, so do it **before acquisition**. Inside Linux, use `ip -4 addr show` to check for the chosen LAN IPv4; it must be present/bindable there. See [Microsoft WSL networking](https://learn.microsoft.com/en-us/windows/wsl/networking#mirrored-mode-networking).
+
+In elevated Windows PowerShell, add a port-specific Hyper-V rule on your trusted LAN:
+
+```powershell
+New-NetFirewallHyperVRule -Name "MoaderNs2jb" -DisplayName "Moader ns2jb" -Direction Inbound -VMCreatorId '{40E0AC32-46A5-438A-A0B2-2B479E8F2E90}' -Protocol TCP -LocalPorts 39380
+```
+
+Allow TCP **39380** through any other applicable host/Linux firewall; do not disable the firewall or set blanket inbound allow. Follow [Microsoft's Hyper-V firewall guidance](https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/hyper-v-firewall) for local policy and rule cleanup.
+
+The [pinned runner](https://gitlab.com/kurumuz/ns2jb/-/blob/28f03b5895e5569d8fbc35cbed84906b8f0a65b2/run.cjs) binds its advertised IPv4 directly. For this runner, Microsoft's [NAT portproxy reference](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-interface) is **not sufficient by itself**: forwarding a Windows LAN address does not make that address bindable inside NAT-mode Linux. Establish a correct bindable LAN path first or use native Linux. No NAT-only recipe or WSL/device test is claimed here.
+
+In WSL, `node -p 'process.platform'` must print `linux`. Keep acquisition and installation in the same distro using Linux paths/Node. **Never forward the separate loopback RPC bridge**; only the initial Switch-to-host listener uses TCP **39380**.
 
 ## Updating
 
-Finish any uploads, close Moader and replace **both** files with the pair from the new release. Keep the `moader/` folder on the SD card. It holds your library and settings. If the resident service is already running and supports reload, [reload it from Settings](Plugin-Reload#use-it) to activate the new plugin.
+Keep the app, resident and patched HEN/bootstrap from **v0.1.2** matched. Install the updated backend kit through a fresh current-boot FS session once to add protocol-7 reload support. An older running HEN cannot gain the command by copying files. After that, finish imports, copy a compatible replacement `kaihen/plugins/moader.nso` and use **Settings → Advanced → Reload Moader service**. The command checks and restarts that resident; copying an NSO alone still does not reload it. A foreground app uses its own implementation and cannot restart a resident. [Reload guide](Plugin-Reload).
 
-[Troubleshoot installation or connection problems](Troubleshooting#browser-or-app-connection)
+Select each game, then open **Settings → Game copy**. Choose Cartridge/game-key for a physical copy or My digital copy for a copy that runs without the card. Unspecified defaults to checking the inserted card. Existing enable requests are preserved; a missing card or verification failure withholds that game's replacements from newly published routing. Insert the card or correct the copy setting, then inspect the apply details. [Full behavior and limits](Game-Card-Checks).
+
+Compared with v0.1.0-dev.4, the matched HEN/bootstrap pair adds protocol-7 reload and ownership checks. The native FS executable hook is unchanged. Use the v0.1.2 app/resident with matching version labels; the release notes and build proof record their final validation scope. Keep all components from this release together.
+
+Preserve user mods and preferences. Recoverable removal retains payloads for older open game objects; do not manually purge them during the boot. See [Troubleshooting](Troubleshooting), [Building](Building) and [Maintaining](Maintaining).
