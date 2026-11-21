@@ -1,5 +1,7 @@
 # Building and preparing the backend
 
+For current downloads and setup choices, see [Install Moader](Installation). The build notes below describe an earlier release.
+
 This source targets the **v0.1.2 release**. It retains protocol-7 service reload, corrected cartridge checks and the checked host installer while removing Moader's local pending-launch adjustment from the custom HEN source. The qualified official input remains `20261114c` at source base `e897f991524590833b82fbe8d63a3c6775fb8101`. Fresh native build and host qualification are pending; prior hardware records do not transfer automatically to the rebuilt components. See [Validation](Validation) and the [release notes](Release-v0.1.2).
 
 The precompiled kit supplies the matching binaries, corresponding source and portable native runtime assets. Preparation downloads required pinned upstream inputs; no compiler or SDK is needed for this host workflow. Source SDK rebuilds remain [Apple Silicon macOS only](#build-from-a-clean-source-checkout).
@@ -10,7 +12,7 @@ Unzip the kit, read `START_HERE.txt`, and enter the outer folder containing `too
 
 The two SmileBASIC routes below require a fresh, verified held FS session for this boot. Leave SmileBASIC and its acquisition host open. Preparation does not acquire a new session. For the experimental Civilization VII entrypoint, use the separate [CivSwitch workflow](CivSwitch-Entrypoint), including its explicit `--host-profile civ7-s8n` selection and exact source requirements.
 
-**Direct ns2jb on Linux/WSL or macOS:** follow [Route A](Installation#route-a-linuxwsl-or-macos-with-ns2jb), including its pinned upstream checkout and `node run.cjs --rpc YOUR_PC_LAN_IPV4`. In a second terminal inside the extracted Moader kit, use the newly printed actual run folder and the same native POSIX Node 24:
+**Direct ns2jb on Linux/WSL or macOS:** follow [Route A](Installation#start-the-backend-for-this-boot), including its pinned upstream checkout and `node run.cjs --rpc YOUR_PC_LAN_IPV4`. In a second terminal inside the extracted Moader kit, use the newly printed actual run folder and the same native POSIX Node 24:
 
 ```sh
 python3 tools/install-from-rpc.py --prepare \
@@ -18,9 +20,9 @@ python3 tools/install-from-rpc.py --prepare \
   --node "$(command -v node)"
 ```
 
-Git is only needed to obtain the acquisition checkout. On WSL, both terminals must use Linux Node in the same distro; complete [LAN networking preparation](Installation#wsl2-networking-before-acquisition) first. No new Linux/WSL device validation is claimed by this documentation.
+Git is only needed to obtain the acquisition checkout. On WSL, both terminals must use Linux Node in the same distro; complete [LAN networking preparation](Installation#start-the-backend-for-this-boot) first. No new Linux/WSL device validation is claimed by this documentation.
 
-**mac2jb on macOS:** follow [Route B](Installation#route-b-macos-with-mac2jb). Copy its complete four-token status command, including its bundled Node 24, `rpc.cjs`, run folder and `status`. In macOS's default zsh:
+**mac2jb on macOS:** follow [Route B](Installation#start-the-backend-for-this-boot). Copy its complete four-token status command, including its bundled Node 24, `rpc.cjs`, run folder and `status`. In macOS's default zsh:
 
 ```sh
 read -r "MOADER_STATUS_COMMAND?Paste the full mac2jb status command: "

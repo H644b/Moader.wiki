@@ -1,5 +1,7 @@
 # Changelog
 
+For releases after v0.1.2, see the [current project changelog](https://github.com/H644b/Moader/blob/main/CHANGELOG.md).
+
 ## v0.1.2 — source-matched HEN refresh
 
 - Remove Moader's local pending-launch workaround from the custom HEN source while retaining cooperative reload, cartridge checks and the supported host setup routes.

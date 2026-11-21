@@ -2,15 +2,15 @@
 
 ## Do I need a Mac?
 
-Use the direct kurumuz ns2jb route on Linux or WSL. macOS users can choose ns2jb or mac2jb. Both routes use the same precompiled Moader backend kit. [Installation](Installation) covers the host prerequisites and WSL networking.
+Linux and Windows with WSL2 are options for several computer-assisted methods. Seedsow on-console (standalone) uses a computer for initial preparation. The [installation guide](Installation#start-the-backend-for-this-boot) lists supported hosts and requirements for each method.
 
 ## Do I need FS access every time I toggle a mod?
 
-Backend installation uses a fresh verified held FS session once per boot. After installation, upload, enable, disable and removal use the resident service. A console reboot needs fresh backend setup; it does not erase your library.
+Start the backend once after a full reboot. During that boot you can upload, enable or remove mods. Your library and preferences stay on the SD card.
 
-## Can Civilization VII provide FS access?
+## Can I use Civilization VII?
 
-Yes. CivSwitch has an upstream FS route. Moader's separate integration has an exact source profile and validation limits; see [CivSwitch entrypoint](CivSwitch-Entrypoint). Loader readiness on port 9026 alone is not FS readiness, and another fork's session is not interchangeable.
+Moader's CivSwitch method is experimental. Its installation on a console still needs verification. [Compare the setup methods](Installation#start-the-backend-for-this-boot)
 
 ## Where do mods go on SD?
 
@@ -50,7 +50,7 @@ Select the game and open **Settings → Game copy**. Cartridge and game-key copi
 
 ## Where is the pairing code?
 
-Turn Web ON with **Y**, then press **ZR**. Enter all six digits, including leading zeros, at the displayed address. Keep the code private. Use the listener on a trusted local network.
+Press **ZR** for **Connection**. If the web listener is off, select **Start listener**. Open the displayed address on your local network and enter all six digits, including leading zeros. [Pair a browser](Using-Moader#connect-a-browser)
 
 ## How do I report a problem?
 

@@ -1,5 +1,7 @@
 # What has been tested
 
+For the v3.0.0 console results, including Seedsow on-console (standalone), see the [current validation record](https://github.com/H644b/Moader/blob/main/docs/VALIDATION.md#v300-standalone-release-scope). The results below cover earlier releases.
+
 ## v0.1.2 source refresh
 
 The source removes Moader's local pending-launch workaround while retaining the existing reload, cartridge and setup features. Official kaiHEN `20261117.1` was checked; this release keeps the qualified `20261114c` / `e897f991524590833b82fbe8d63a3c6775fb8101` base because the newer command-23 interface conflicts with Moader's reload ABI. [Source disclosure](kaiHEN-Modifications).

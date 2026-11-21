@@ -1,5 +1,7 @@
 # CivSwitch as a Moader entrypoint
 
+For the current release and available setup methods, see [Install Moader](Installation). The notes below describe an earlier CivSwitch integration.
+
 Research snapshot: **15 November 2026**. Civilization VII already has upstream filesystem (FS) access on Switch 2. Moader includes a host-tested experimental integration for the single `civ7-s8n` source profile. **Moader has not been hardware-tested through CivSwitch**. This page concerns Civilization VII as the entrypoint for the backend, not whether a mod for Civilization VII itself works.
 
 ## What is available?

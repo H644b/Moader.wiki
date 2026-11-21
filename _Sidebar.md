@@ -1,11 +1,8 @@
 **Moader**
 
 - [Home](Home)
-- [v0.1.2 release notes](Release-v0.1.2)
-- [v0.1.1 release notes (historical)](Release-v0.1.1)
-- [Changelog](Changelog)
-- [Install / Linux / WSL / macOS](Installation)
-- [CivSwitch entrypoint](CivSwitch-Entrypoint)
+- [Install Moader](Installation)
+- [Check your installation](Installation#check-your-installation)
 - [App and browser usage](Using-Moader)
 - [SD card layout](Using-Moader#sd-card-layout)
 - [Settings and Advanced](Using-Moader#settings)
@@ -18,6 +15,8 @@
 
 **Project**
 
+- [Release v3.0.0](https://github.com/H644b/Moader/releases/tag/v3.0.0)
+- [Changelog](Changelog)
 - [Building](Building)
 - [Maintaining](Maintaining)
 - [Contributing](Contributing)
