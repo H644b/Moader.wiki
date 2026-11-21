@@ -1,16 +1,30 @@
 # How Moader modifies kaiHEN
 
-Moader publishes the full modified source and the complete patch against the pinned upstream revision. The current patch adds cooperative plugin reload and the read-only game trace. The application, resident service and FS hook have separate roles and validation records.
+Moader ships a modified kaiHEN for features such as cooperative service reload and game trace diagnostics. Use the exact source and build records for the version you are reviewing.
 
 | Record | Value |
 | --- | --- |
 | Upstream project | [ouncebrew/kaihen](https://github.com/ouncebrew/kaihen) |
 | Source base | [`e897f991524590833b82fbe8d63a3c6775fb8101`](https://github.com/ouncebrew/kaihen/tree/e897f991524590833b82fbe8d63a3c6775fb8101) |
 | Official release inputs | [`20261114c`](https://github.com/ouncebrew/kaihen/releases/tag/20261114c) |
-| Exact changes | [kaihen-mo.patch](https://github.com/H644b/Moader/blob/main/software-builds/kaihen-mo.patch) |
+| Current source changes | [kaihen-mo.patch](https://github.com/H644b/Moader/blob/main/software-builds/kaihen-mo.patch) |
 | Full modified source | [runtime/kaihen](https://github.com/H644b/Moader/tree/main/runtime/kaihen) |
-| Source, patch and HEN/bootstrap digests | [kaihen-mo.json](https://github.com/H644b/Moader/blob/main/software-builds/kaihen-mo.json) |
-| Shipping app/resident and HEN/bootstrap sizes and hashes | [release.json](https://github.com/H644b/Moader/blob/main/config/release.json) |
+| Current source, patch and component digests | [kaihen-mo.json](https://github.com/H644b/Moader/blob/main/software-builds/kaihen-mo.json) |
+| v0.1.2 release source and binary digests | [Tagged build proof](https://github.com/H644b/Moader/blob/v0.1.2/software-builds/kaihen-mo.json) · [Tagged release descriptor](https://github.com/H644b/Moader/blob/v0.1.2/config/release.json) |
+
+## Current source profile
+
+The source tree has a matched RO, HEN and bootstrap for Seedsow Lullaby Demo. Its schema-3 proof records the exact component hashes. The current HEN and bootstrap retain the bytes from a controlled clean-card Demo installation and game-entry check. The RO now accepts the experimental standalone Seedsow adapter's FS-handle-gated commands on the existing app-space `ldr:ro` service. That new RO and the complete pair have only host validation, so the current proof sets `console_retest_passed` to false. The earlier Demo installation records in [Seedsow validation](Validation#seedsow-lullaby-demo-source-workflow) apply to the prior RO bytes. Use the tagged proof above for the v0.1.2 kit.
+
+## Hold-R game entry candidate
+
+The v0.2.5 installer success receipt shows HEN waiting for a game. It does not show whether a later R press was sampled, whether the first game supplied a signed policy, or whether the second launch entered hbmenu. A tester's v0.2.5 archive reached that waiting state and contained no post-install game trace. On the maintainer's working console, the saved game policy predates the installation, so its successful entry did not exercise first-launch policy capture.
+
+The rc.1 HEN sampled fresh R state from SystemExt and the enabled standard controller styles, including FullKey, Handheld, JoyDual and JoyRight. During first-launch capture it waited past a still-closing nonnative Seedsow application instead of faulting before the native game appeared. Host tests covered a fresh FullKey R sample, rejected a stale one and covered this PM transition; the native HEN built with the pinned toolchain. One Demo installation and existing-policy hold-R entry passed with the exact rc.1 candidate. Neither mechanism is established as the tester's exact failure cause, and rc.1 did not pass a clean-policy console test.
+
+An affected tester's later archive confirms installation and readback of that exact candidate, but they reported the same no-hbmenu result. The archive ends before either game launch and cannot identify the game-arm step that failed. The candidate remains diagnostic work rather than a validated fix.
+
+The rc.2 candidate also observes the first native game's PM process when no saved policy exists. It captures that game's signed policy while the first launch stays stock, even if HEN missed its R sample. R remains necessary for the later hbmenu takeover. The PM probe is limited to once per quarter second and ignores Switch 1 titles; host tests cover the automatic first-launch transition and policy staging. A replacement-card Demo check installed the exact rc.2 HEN; a normal first Pokémon Z-A launch was followed by an R launch that opened hbmenu and Moader with runtime/FS connected. Read-only FTP found a 1,908-byte `META` game policy afterward. The starting blank-card state is user-reported, and the failed tester has not retested rc.2; their exact failure cause remains unknown.
 
 ## v0.1.2 source selection
 
@@ -62,7 +76,7 @@ The `PluginService` source structure gains lifecycle and thread ownership fields
 
 The FS runtime derived from ns2jb-modloader lives under [runtime/modloader](https://github.com/H644b/Moader/tree/main/runtime/modloader) and is unchanged by the reload feature. It remains installed in FS while the selected resident process restarts. This command cannot repair an FS/system failure or clear a game's loaded assets.
 
-RO, the game loader and hbmenu remain checksum-qualified official release components. HEN **and bootstrap** use the paired source-qualified bytes above. Setup and installation verify the repository's source-tree digest, patch digest, both binary descriptors and their prepared-snapshot proof identity. These hashes record a reviewed build relationship; they are not themselves proof of hardware behavior.
+The v0.1.2 kit uses the official RO, game loader and hbmenu with a matched custom HEN and bootstrap. The Seedsow source build also provides its own matched RO. Setup and installation verify the repository's source-tree digest, patch digest, both binary descriptors and their prepared-snapshot proof identity. These hashes record a reviewed build relationship; they are not themselves proof of hardware behavior.
 
 The experimental [CivSwitch profile](CivSwitch-Entrypoint) additionally selects target-specific transports and appends a 24-byte tagged-thread try-wait adapter to its in-memory bootstrap image. That adaptation does not modify the pinned file on disk and does not establish Civ7 console acceptance. Its implementation and qualification remain separate from the public kaiHEN patch.
 

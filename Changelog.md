@@ -1,5 +1,39 @@
 # Changelog
 
+## v3.5.0 — community Store
+
+- Enable the Store in the console app and paired browser, with hosted catalog browsing, search, previews and an On this Switch game filter.
+- Verify published package size and SHA-256 before import. New Store mods start disabled; removal permits later reinstallation under the same mod ID.
+- Keep the pinned Seedsow standalone A/B and matched kaiHEN backend kit. The Store has host validation; physical Switch 2 Store installation with the exact v3.5.0 app and resident remains unverified. [Release notes](Release-v3.5.0).
+
+## v3.0.0 — Seedsow standalone backend kit
+
+- Ship the pinned on-console Seedsow A/B implementation and the source-built standalone bootstrap in the backend kit. A installs Moader FS and HEN after one-time SD/save preparation; B follows the regular upstream Lua chain with the same staged SD set.
+- Verify one Profile B Demo A boot with `KH READY`, 19 active FS hooks, a running Moader plugin and a same-boot, CRC-valid FS acknowledgement matching the current catalogue. A separate Profile B B boot reached hbmenu by owner report. Other consoles, a second A cold boot and physical mod reads remain unverified.
+- Keep the console-derived FS capture and payload outside public assets. Preparing A requires the exact qualified local capture; the published kit includes the generator and bootstrap but is not sufficient on its own for a new console. [Release notes](Release-v3.0.0).
+- After publication, the exact v3 app and resident passed independent FTP readback on the original console; the owner reported a fresh Profile B A boot reaching `KH READY` and Moader v3.0.0 with runtime and FS connected. No same-boot FS acknowledgement was fetched for this later run.
+
+## v0.2.5 — fewer resident BSD sessions during game launch
+
+- Request one BSD operation session for the resident instead of the pinned SDK default of three. Keep its monitor session, web listener, NIFM and UDP instance lock. This lowers the resident's planned BSD session count from four to two without changing the app or filesystem protocol.
+- Rebuild the complete app, resident and backend ZIPs with the same matched RO/HEN/bootstrap and full kaiHEN program set. The exact resident was reloaded on a Seedsow Demo boot where Minecraft for Switch 2 had previously crashed with v0.2.0; Minecraft then entered a world and stayed running while the resident served HTTP. Splatoon 3 and a fresh v0.2.5 kit installation remain to be tested. [Release notes](Release-v0.2.5).
+- Keep the Linux/WSL source build available when devkitPro's official `dkp-toolchain-vars` package endpoint returns HTTP 403 by allowing one alternate host for the exact checksum-pinned helper package.
+
+## v0.2.0 — game carousel and community Store foundation
+
+- Center the selected game in a cover carousel on the console and web. Open its mods and return to the same game; move listener and pairing controls into Settings.
+- Add the native community Store reader for games, releases, galleries and independent publisher feeds. Store navigation stays disabled in this release. Publish the interface walkthroughs and publisher template links.
+- Rebuild the app and matching resident with 0.2.0 labels. The backend kit keeps the source-qualified Seedsow RO/HEN/bootstrap set and the existing SmileBASIC and experimental CivSwitch host profiles. [Release notes](Release-v0.2.0).
+- Refresh the v0.2.0 app and resident after PR #23: request the compact installed game icon first, fall back to the full-size icon for the same game and Edition, and serve either JPEG or PNG artwork in the paired browser. The refreshed binaries have host validation and await a Switch 2 check.
+
+## v0.1.3 — Seedsow Lullaby backend kit
+
+- Add the Seedsow Lullaby Demo source-qualified entrypoint and one bounded installation record, with a matched RO/HEN/bootstrap set and patched GUI provisioning helper.
+- Extend the host setup and source-build paths to Linux x86_64 and WSL2 x86_64. Linux CI checks passed; WSL2 and Linux live-device installations remain unverified.
+- Refresh the two v0.1.3 ZIPs with the Seedsow backend files and 0.1.3-labelled app/resident. The rebuilt app/resident have host validation only; the exact RO/HEN/bootstrap bytes have the recorded Demo installation. [Release notes](Release-v0.1.3).
+- Fix the Seedsow GUI's first **Auto-Download Moader kaiHEN** action: a newly provisioned GUI now creates and validates its staging directory before downloading. The native component bytes are unchanged.
+- Accept the Seedsow Lullaby full game's known program ID at the held `process/qualify` gate while retaining the Demo ID, current-boot code checks, and rejection of other titles. Full-game Moader installation remains to be tested on device.
+
 ## v0.1.2 — source-matched HEN refresh
 
 - Remove Moader's local pending-launch workaround from the custom HEN source while retaining cooperative reload, cartridge checks and the supported host setup routes.

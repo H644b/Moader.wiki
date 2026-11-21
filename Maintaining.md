@@ -1,32 +1,30 @@
 # Maintaining the release inputs
 
-Release preparation must preserve the link between public source, qualified HEN/bootstrap pair, portable runtime manifest, host kit and SD app/plugin ZIP. Use a clean staging directory. Never package the working checkout wholesale: `research/`, `state/`, `evidence/`, mac2jb run folders, captured policies, local journals, developer SDKs and prepared installer snapshots can contain machine or device state.
-
-The public source includes Moader source, tests, scripts, documentation, licensing, `runtime/kaihen` source and the shipped portable runtime assets. Keep the sanitized `software-builds/kaihen-mo.json` and corresponding `.patch` as the public HEN provenance record. Preserve the base revision, release base, patch reference, toolchain and HEN/bootstrap digests with their validation scope; do not publish private evidence paths or session identifiers.
+Package a clean, committed source tree with the exact binaries recorded in `config/release.json`. Keep research, device logs, SDKs, captured policies and installer snapshots in the local checkout. Include the corresponding source, patches and license notices.
 
 ## Release layout
 
-The current release tag is `v0.1.2`. PR #7 has been merged; exact build and validation scope are recorded separately. Publication is not hardware acceptance: keep `console_retest_passed` and `appAndResidentHardwareTested` false unless the exact claimed checks pass. GitHub's `releases/latest` endpoint can skip prereleases, so use explicit tag download links.
+**v3.5.0** adds the active community Store to the existing Seedsow standalone backend kit. The v3.0.0 release introduced the source-qualified standalone implementation and prebuilt bootstrap. Use `sourceCommit` in the v3.5.0 [release manifest](https://github.com/H644b/Moader/releases/download/v3.5.0/release-manifest.json) to identify their exact source. The protected v0.2.0 tag predates the installed-icon asset refresh; its GitHub source archive is the original v0.2.0 source. The v0.1.3 tag also predates its final refreshed assets; that older release manifest identifies their later source commit.
 
 | Artifact | Contents |
 | --- | --- |
 | Public source | Audited source allowlist, tests, documentation, license notices and portable native prebuilt assets |
-| `Moader-v0.1.2.zip` | SD layout: `switch/Moader.nro`, `kaihen/plugins/moader.nso`, release docs/licenses/manifest |
-| `Moader-backend-v0.1.2.zip` | Public host source plus exactly four binaries: `dist/Moader.nro`, `dist/moader.nso`, `vendor/kaihen-mo/hen/main` and `vendor/kaihen-mo/bootstrap.bin`; outer `Moader-backend-v0.1.2` folder includes `START_HERE.txt` |
+| `Moader-v3.5.0.zip` | SD layout: `switch/Moader.nro`, `kaihen/plugins/moader.nso`, release docs/licenses/manifest |
+| `Moader-backend-v3.5.0.zip` | Public host source, the matched Moader/kaiHEN binaries, pinned official kaiHEN archive, complete regular bundle, and `prebuilt/standalone-bootstrap/{bootstrap.bin,proof.json}`; outer folder includes `START_HERE.txt` |
 | `Moader.nro`, `moader.nso` | Standalone copies of the matched app and resident |
 | `SHA256SUMS.txt` | Checksums of the packaged release assets |
 
-**Omit the ns2jb and Civ7 source dependencies from public source and host kits unless explicit redistribution terms are located and reviewed.** The setup helper fetches the exact upstream revision directly for each user. The default profile selects the kurumuz engine; `civ7-s8n` selects its engine, Civ7 target tables and acquisition bridge, as pinned by [config/civ7-provider.json](https://github.com/H644b/Moader/blob/main/config/civ7-provider.json). Do not invent a license or infer redistribution permission from a public repository. Preserve upstream attribution separately from license claims.
+**Omit the ns2jb, Civ7 and Seedsow upstream source dependencies from public source and host kits unless explicit redistribution terms are located and reviewed.** The setup helper fetches the exact upstream revision directly for each user. The default profile selects the kurumuz engine; `civ7-s8n` selects its engine, Civ7 target tables and acquisition bridge, as pinned by [config/civ7-provider.json](https://github.com/H644b/Moader/blob/main/config/civ7-provider.json). `seedsow-malev0` fetches its reviewed source closure; the GUI helper obtains the pinned upstream GUI checkout. The user-authorized kaiHEN release binaries are included with the upstream archive's license files and the patched kaiHEN source and patch already in this repository. Preserve upstream attribution separately from license claims.
 
-The minimal host kit has no `research/` content and does not bundle the full official kaiHEN ZIP, other upstream binaries or OunceShell. First-run setup fetches the pinned archive and extracts only `ro/main`, `game/main` and `hbmenu.nro`, while retaining the kit's patched `hen/main` and `bootstrap.bin`. It creates `vendor/kaihen-mo/programs` empty. Include the complete corresponding patched HEN source, patch and license notices in the public source and kit. Do not include private captures, complete research source trees, `.git`, session files or runtime state. Keep all other third-party notices required by the selected source/assets.
+The host kit contains `research/artifacts/kaiHEN-20261114c.zip` and the full patched kaiHEN bundle. First-run setup validates that pinned base and extracts `game/main`, `hbmenu.nro` and `programs/ounceshell.nro`, while retaining the kit's patched `ro/main`, `hen/main` and regular `bootstrap.bin`. The separate standalone bootstrap and receipt are source-built and hash-pinned. Include the complete corresponding patched HEN source, patch and license notices in the public source and kit. Do not include private FS captures or derived payloads, complete research source trees, `.git`, session files or runtime state. Keep all other third-party notices required by the selected source/assets.
 
-`tools/setup-backend.py` hard-pins the official archive and engine tree, and verifies the reviewed HEN/bootstrap proof. An optional `release/backend-inputs.json` may provide checksum-qualified app ZIP and raw patched HEN/bootstrap download URLs for provisioning a source checkout without compiling:
+`tools/setup-backend.py` hard-pins the official archive and engine tree, and verifies the reviewed RO/HEN/bootstrap proof. An optional `release/backend-inputs.json` may provide checksum-qualified app ZIP and raw patched component download URLs for provisioning a source checkout without compiling:
 
 ```json
 {
   "schema": 1,
   "programs": {
-    "url": "https://github.com/H644b/Moader/releases/download/v0.1.2/Moader-v0.1.2.zip",
+    "url": "https://github.com/H644b/Moader/releases/download/v3.5.0/Moader-v3.5.0.zip",
     "sha256": "REPLACE_WITH_ACTUAL_RELEASE_ZIP_SHA256"
   },
   "patched_hen": {
@@ -34,6 +32,9 @@ The minimal host kit has no `research/` content and does not bundle the full off
   },
   "patched_bootstrap": {
     "url": "REPLACE_WITH_EXPLICIT_HTTPS_RAW_BOOTSTRAP_ASSET_URL"
+  },
+  "patched_ro": {
+    "url": "REPLACE_WITH_EXPLICIT_HTTPS_RAW_RO_ASSET_URL"
   }
 }
 ```
@@ -42,19 +43,19 @@ This descriptor is optional for the populated host kit and for `--build`. Do not
 
 ## Package the committed public source
 
-`config/release.json` records the version/tag, exact app/resident/HEN/bootstrap sizes and SHA-256 digests, and the validation document. Its `appAndResidentHardwareTested` flag records whether the exact app/resident pair has console validation. The v0.1.2 app/resident use matching version labels. Its custom HEN source retains physical-card/reload integration and removes the local pending-launch adjustment; fresh build and host qualification are recorded separately from the earlier startup-tested candidate. Read the build proof and validation document for exact host/device scope; do not inherit the old HEN's console-tested claim. A fresh source rebuild can have different app/resident hashes because of debug paths. Record an intentional build and its validation boundary before updating pins; do not replace them merely to make packaging pass.
+The descriptor records the tag, exact binary sizes and SHA-256 digests. Set hardware-validation flags only for checks that passed on the exact components named by the descriptor. Build paths can change the app or resident hashes. Keep the checked source and output digests connected when they change.
 
-Finish the intended build and checks, audit the public source, and commit all release source/documentation/config changes before packaging:
+For a matching release checkout, audit and commit the source before packaging:
 
 ```sh
 python3 tools/package-release.py
 ```
 
-The release packager exports committed public source from `HEAD`, adds only the four exact binaries above, and uses `tools/package-homebrew.py` for the SD ZIP. Uncommitted source changes are not included. Outputs go to `dist/releases/`: `Moader-v0.1.2.zip`, `Moader-backend-v0.1.2.zip`, `Moader.nro`, `moader.nso`, and `SHA256SUMS.txt`, with a manifest if emitted by the packager. Inspect and test these final exported bytes before uploading them. Keep the source commit used for packaging in the release record.
+The packager reads the source from `HEAD`, verifies the component proof and checks the exported public tree. It writes both ZIPs, the standalone programs, `release-manifest.json` and `SHA256SUMS.txt` under `dist/releases/`. Use an empty output directory. Review the final bytes before release and record the source commit with the downloads. When refreshing assets on an existing tag, retain the tag and disclose that the ZIP source commit differs from GitHub's automatic source archives.
 
 ## Native changes
 
-The supported SDK bootstrap is Apple Silicon macOS with the pins documented in [BUILDING.md](Building). Use a fresh checkout and `python3 tools/setup-backend.py --build` for isolated HEN/bootstrap/app compilation. The HEN/bootstrap pair must reproduce the source-qualified proof before provisioning. The app's debug information can encode its build directory, so distinguish successful builds from byte reproducibility.
+The supported SDK bootstrap covers Apple Silicon macOS and Linux x86_64 with the pins documented in [BUILDING.md](Building). Build in a fresh checkout with the method and profile for the source revision you selected. The backend components must reproduce the source-qualified proof before setup accepts them.
 
 Changes to `runtime/modloader/native` or a source listed in its prebuilt manifest require Zig 0.15.2 and a maintainer rebuild:
 
@@ -71,11 +72,12 @@ When changing runtime log layout, keep `include/moader/runtime_log_wire.h`, the 
 
 1. Run `python3 tools/test-setup-backend.py` and the relevant host tests. Native tests that use SDK headers need the pinned SDK; `make check` itself is not SDK-free.
 2. Inspect the public export and both ZIP inventories for forbidden private paths and missing license/source files. Scan text for personal paths, accounts, credentials and captured session identifiers. Keep release checksums for the final bytes.
-3. Unpack the host kit into an isolated directory containing spaces. With no copied research directory or upstream binaries except the patched HEN, run `python3 tools/setup-backend.py --node /absolute/path/to/node24`. Confirm it fetches the pinned official kaiHEN and ns2jb archives, the reported tree/hash matches [BUILDING.md](Building), the patched HEN/bootstrap pair matches the reviewed proof, and `vendor/kaihen-mo/programs` is empty. It must not extract OunceShell.
+3. Unpack the host kit into an isolated directory containing spaces. With no copied research directory beyond the kit's pinned official kaiHEN archive and patched RO/HEN/bootstrap set, run `python3 tools/setup-backend.py --node /absolute/path/to/node24`. Confirm it fetches the pinned ns2jb source, the reported tree/hash matches [BUILDING.md](Building), and the native set matches the reviewed proof. For the Seedsow profile, confirm the complete included bundle supplies the game loader, hbmenu and OunceShell.
 4. Run `python3 tools/setup-backend.py --check --node /absolute/path/to/node24` twice. It must not download, compile or change files. Run the local installer `--check` with that same Node executable and confirm it prints a unique `build/install/prepared-*/manifest.json`, validates both programs and performs no console connection.
 5. Exercise the direct ns2jb wrapper with `--run-dir PATH --node node` and separately the existing mac2jb status-command route. Both must preserve the selected Node 24, execute local Moader scripts only, create a unique local snapshot and print a matching `--prepared` install command. The wrapper never performs installation itself. `python3 tools/test-ns2jb-host.py --online --node node` checks real precompiled-kit preparation with public inputs and transport calls blocked; it does not acquire FS or install on a console.
 6. Exercise `--host-profile civ7-s8n` separately: `python3 tools/test-civ7-host.py --online --node node` checks the upstream source/materialization and native ABI; `node tools/test-civ7-host.cjs` checks synthetic held sessions against the actual provider; `python3 tools/test-ns2jb-host.py --online --node node --host-profile civ7-s8n` checks real precompiled-kit preparation with endpoint/process calls blocked. These establish host behavior only.
-7. Record source-build, export checks, published download checks and device acceptance separately. A passed installer `--check` establishes local input qualification; it does not demonstrate hardware installation or game behavior. Publish only the validation scope actually observed.
+7. Exercise the Seedsow kit separately: run `setup-backend.py --host-profile seedsow-malev0` using the pinned upstream archives, then its read-only `--check`, and provision/check the GUI from the reviewed upstream revision. These are host checks; do not acquire FS or start HEN in a packaging test.
+8. Record source-build, export checks, published download checks and device acceptance separately. A passed installer `--check` establishes local input qualification; it does not demonstrate hardware installation or game behavior. Publish only the validation scope actually observed.
 
 Use [INSTALLATION.md](Installation), [USAGE.md](Using-Moader) and [TROUBLESHOOTING.md](Troubleshooting) for user workflows. After any transport outcome becomes uncertain, inspect the run's installation journal and current state before another native operation; do not automate retries.
 

@@ -1,0 +1,22 @@
+# Moader v0.2.0 — game carousel and community Store foundation
+
+Moader now centers the selected game in a cover carousel. Open a game to manage its mods, then return to the same selection. The console app and paired browser use the revised library layout, and the new cartridge logo appears in hbmenu. Listener status, pairing and service controls are in Settings.
+
+The native community Store can browse games, releases, galleries and independent publisher feeds. Its navigation button remains disabled in this release. The repository includes the [publisher template](https://github.com/H644b/moader-mod-repo-template), a [live example](https://h644b.github.io/moader-mod-repo-template/) and [interface walkthroughs](https://github.com/H644b/Moader/blob/main/DESIGN.md).
+
+The refreshed app and resident also fix installed covers that stayed blank when a Switch 2 game supplied only its compact icon. They request that icon first, then try the full-size icon for the same installed game and Edition. The paired browser accepts the returned JPEG or PNG, and the native debug report records cover failures by Title ID. [Fix in PR #23](https://github.com/H644b/Moader/pull/23)
+
+The Seedsow backend kit now includes the complete regular kaiHEN release with the matched Moader RO/HEN/bootstrap and Moader app/resident files added. It retains hbloader, hbmenu, OunceShell and the upstream license files. The installer stages OunceShell and checks that HEN's game arm is waiting for a native game before reporting readiness. After a successful same-owner service check, it retires the FS cache once, waits for the final restoration report, and closes the owned Seedsow TCP and HTTP listener. Application handles and scratch release when Seedsow exits. Any uncertain native result still retains the owner for inspection. [Seedsow guide](Seedsow-Demo)
+
+## Downloads
+
+- [Moader-v0.2.0.zip](https://github.com/H644b/Moader/releases/download/v0.2.0/Moader-v0.2.0.zip): app and matching resident plugin for SD.
+- [Moader-backend-v0.2.0.zip](https://github.com/H644b/Moader/releases/download/v0.2.0/Moader-backend-v0.2.0.zip): host kit with the complete matched Seedsow kaiHEN release and the other documented host profiles.
+- [Moader.nro](https://github.com/H644b/Moader/releases/download/v0.2.0/Moader.nro) and [moader.nso](https://github.com/H644b/Moader/releases/download/v0.2.0/moader.nso): standalone copies of the app and resident.
+- [SHA256SUMS.txt](https://github.com/H644b/Moader/releases/download/v0.2.0/SHA256SUMS.txt) and [release-manifest.json](https://github.com/H644b/Moader/releases/download/v0.2.0/release-manifest.json): final asset checksums, component identities and source commit.
+
+Use the [installation guide](Installation) for an existing backend or a fresh boot. Keep the app, resident and backend from the same release. The Seedsow route retains the source-qualified RO/HEN/bootstrap components from v0.1.3; use its [pinned GUI and preparation steps](Seedsow-Demo), and do not replay a previous boot's native command.
+
+## Verification
+
+The maintainer reported that the redesigned app worked on their console using an earlier NRO from commit [`cda6ecc`](https://github.com/H644b/Moader/commit/cda6ecc31acd90a8be179938f0062a515911c903), SHA-256 `bfb876a0de82a9dc1224b70a09fc8fd86e7ddb0a4d03c645234864161046eb57`. The refreshed v0.2.0 assets use the later source commit recorded in `release-manifest.json`; the protected v0.2.0 tag still points to the original release source. Host checks cover controller and touch input, installed icon fallback and decoding, mod management, settings, paired browser behavior, the Store gate and the publisher-feed reader. On a fresh Seedsow Demo boot, the updated complete bundle passed HEN game-arm and Moader resident checks, restored its FS cache, closed its owned TCP/HTTP connection and exited its host owner. The operator then used two hold-R game launches to reach hbmenu, opened Moader and reported runtime and FS connected. This boot did not measure in-game mod routing or validate the full-game and Linux/WSL routes. [Detailed results](Validation)
