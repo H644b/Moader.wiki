@@ -1,7 +1,8 @@
 **Moader**
 
 - [Home](Home)
-- [v3.5.0 release notes](Release-v3.5.0)
+- [v4.0.0 release notes](Release-v4.0.0)
+- [v3.5.0 release notes (historical)](Release-v3.5.0)
 - [v3.0.0 release notes (historical)](Release-v3.0.0)
 - [v0.2.5 release notes (historical)](Release-v0.2.5)
 - [v0.2.0 release notes (historical)](Release-v0.2.0)

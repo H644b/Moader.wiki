@@ -13,7 +13,8 @@ Manage Switch 2 mods from your controller or a browser. Moader serves its web in
 
 | Guide | Covers |
 | --- | --- |
-| [v3.5.0 release notes](Release-v3.5.0) | Current Store release, downloads and validation scope |
+| [v4.0.0 release notes](Release-v4.0.0) | Current Setup and in-app update release, downloads and validation scope |
+| [v3.5.0 release notes](Release-v3.5.0) | Historical community Store release |
 | [v3.0.0 release notes](Release-v3.0.0) | Historical Seedsow standalone kit |
 | [v0.2.5 release notes](Release-v0.2.5) | Historical BSD session fix |
 | [v0.2.0 release notes](Release-v0.2.0) | Historical carousel and Store release |
@@ -48,6 +49,6 @@ An enabled request and accepted routing are different from a visible game effect
 
 ## Project links
 
-[Download v3.5.0](https://github.com/H644b/Moader/releases/tag/v3.5.0) · [Report a problem](https://github.com/H644b/Moader/issues/new/choose) · [Ask a question](https://github.com/H644b/Moader/discussions) · [Source code](https://github.com/H644b/Moader)
+[Download v4.0.0](https://github.com/H644b/Moader/releases/tag/v4.0.0) · [Report a problem](https://github.com/H644b/Moader/issues/new/choose) · [Ask a question](https://github.com/H644b/Moader/discussions) · [Source code](https://github.com/H644b/Moader)
 
 Contributors: [Building](Building), [Maintaining](Maintaining), [Contributing](Contributing), [Security](Security), [Credits and licenses](Credits-and-Licenses).

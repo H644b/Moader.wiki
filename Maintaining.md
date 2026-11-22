@@ -4,13 +4,14 @@ Package a clean, committed source tree with the exact binaries recorded in `conf
 
 ## Release layout
 
-**v3.5.0** adds the active community Store to the existing Seedsow standalone backend kit. The v3.0.0 release introduced the source-qualified standalone implementation and prebuilt bootstrap. Use `sourceCommit` in the v3.5.0 [release manifest](https://github.com/H644b/Moader/releases/download/v3.5.0/release-manifest.json) to identify their exact source. The protected v0.2.0 tag predates the installed-icon asset refresh; its GitHub source archive is the original v0.2.0 source. The v0.1.3 tag also predates its final refreshed assets; that older release manifest identifies their later source commit.
+**v4.0.0** adds the separate Moader Setup desktop download and in-app updates to the Store and Seedsow standalone backend kit. The v3.0.0 release introduced the source-qualified standalone implementation and prebuilt bootstrap. Use `sourceCommit` in the v4.0.0 [release manifest](https://github.com/H644b/Moader/releases/download/v4.0.0/release-manifest.json) to identify the exact source. The protected v0.2.0 tag predates the installed-icon asset refresh; its GitHub source archive is the original v0.2.0 source. The v0.1.3 tag also predates its final refreshed assets; that older release manifest identifies their later source commit.
 
 | Artifact | Contents |
 | --- | --- |
 | Public source | Audited source allowlist, tests, documentation, license notices and portable native prebuilt assets |
-| `Moader-v3.5.0.zip` | SD layout: `switch/Moader.nro`, `kaihen/plugins/moader.nso`, release docs/licenses/manifest |
-| `Moader-backend-v3.5.0.zip` | Public host source, the matched Moader/kaiHEN binaries, pinned official kaiHEN archive, complete regular bundle, and `prebuilt/standalone-bootstrap/{bootstrap.bin,proof.json}`; outer folder includes `START_HERE.txt` |
+| `Moader-v4.0.0.zip` | SD layout: `switch/Moader.nro`, `kaihen/plugins/moader.nso`, release docs/licenses/manifest |
+| `Moader-backend-v4.0.0.zip` | Smaller command-line host kit: public source and tools, matched Moader/kaiHEN binaries, pinned official kaiHEN archive, complete regular bundle, and `prebuilt/standalone-bootstrap/{bootstrap.bin,proof.json}`; no Setup app or desktop runtimes |
+| `Moader-Setup-v4.0.0-{macos-arm64,macos-x64,linux-arm64,linux-x64,windows-x64}.zip` | Five prebuilt desktop apps, each with the complete matched backend and only the Node/uv/Electron runtime its host needs; macOS apps are ad hoc signed |
 | `Moader.nro`, `moader.nso` | Standalone copies of the matched app and resident |
 | `SHA256SUMS.txt` | Checksums of the packaged release assets |
 
@@ -24,7 +25,7 @@ The host kit contains `research/artifacts/kaiHEN-20261114c.zip` and the full pat
 {
   "schema": 1,
   "programs": {
-    "url": "https://github.com/H644b/Moader/releases/download/v3.5.0/Moader-v3.5.0.zip",
+    "url": "https://github.com/H644b/Moader/releases/download/v4.0.0/Moader-v4.0.0.zip",
     "sha256": "REPLACE_WITH_ACTUAL_RELEASE_ZIP_SHA256"
   },
   "patched_hen": {
@@ -51,7 +52,7 @@ For a matching release checkout, audit and commit the source before packaging:
 python3 tools/package-release.py
 ```
 
-The packager reads the source from `HEAD`, verifies the component proof and checks the exported public tree. It writes both ZIPs, the standalone programs, `release-manifest.json` and `SHA256SUMS.txt` under `dist/releases/`. Use an empty output directory. Review the final bytes before release and record the source commit with the downloads. When refreshing assets on an existing tag, retain the tag and disclose that the ZIP source commit differs from GitHub's automatic source archives.
+The base packager reads the source from `HEAD`, verifies the component proof and checks the exported public tree. It writes the app and backend ZIPs, binaries, and an intermediate universal Setup ZIP. `tools/package-setup-platform.py` turns that intermediate into five prebuilt, self-contained OS apps, embeds the rounded hbmenu icon in the macOS bundles, ad hoc signs them, and writes an intermediate manifest and checksums. The Windows workflow step embeds the matching ICO in the executable and seals the final manifest and checksums. The universal intermediate is not a public release asset. Use an empty output directory. Review the final bytes before release and record the source commit with the downloads. When refreshing assets on an existing tag, retain the tag and disclose that the ZIP source commit differs from GitHub's automatic source archives.
 
 ## Native changes
 
@@ -69,6 +70,10 @@ Run this in the intended build checkout: it writes `runtime/modloader/state/buil
 When changing runtime log layout, keep `include/moader/runtime_log_wire.h`, the native runtime and installer metadata contract aligned. The current preparation contract is a 64-byte catalogue, 64-byte acknowledgement and two 65,616-byte zero-filled log snapshots. Installer preflight enforces this before native work. Existing prepared snapshots remain versioned inputs; create a new snapshot after integration.
 
 ## Verify the exported artifacts
+
+Moader Setup uses a local controller, a dedicated Electron desktop window, pinned Node 24 executables for macOS/Linux arm64/x86_64, and uv for kit-scoped Python. `tools/package-release.py` verifies the official Node, uv and Electron runtime archives and includes their license notices. `tools/package-setup-platform.py` assembles each native executable with the matched backend inside the app's resources. Keep `setup/desktop-app/`, `setup/host-policy.cjs`, `setup/host-tools.cjs`, `setup/launch.sh`, `setup/windows-launch.ps1`, `setup/wsl-entry.sh`, `setup/licenses/` and `docs/SETUP_GUI.md` in public source. Do not commit `host-runtimes/` binaries to Git; the packager adds them to the OS downloads. The command-line backend ZIP omits the Setup app and its runtimes. The dedicated `.github/workflows/package-setup.yml` workflow stages only checksum-qualified native inputs from the existing backend release asset, packages all five apps on a macOS runner, embeds the Windows executable icon on a Windows runner, and exports the final assets for review. Public macOS distribution still needs project signing and notarization. Test an extracted platform Setup ZIP by opening its app from a moved folder, including a path with spaces or non-ASCII characters, and by inspecting its support export. Preserve the CLI fallback and the existing native proof gates.
+
+Run `node --test setup/test-controller.cjs` against matched kit inputs for host-only token, restart, uncertainty, SD-export, hash and redaction checks. Use `tools/test-ns2jb-host.py --online --node /absolute/path/to/node24` for the existing source-qualified SmileBASIC path. Keep host-only and actual-console results in separate validation headings.
 
 1. Run `python3 tools/test-setup-backend.py` and the relevant host tests. Native tests that use SDK headers need the pinned SDK; `make check` itself is not SDK-free.
 2. Inspect the public export and both ZIP inventories for forbidden private paths and missing license/source files. Scan text for personal paths, accounts, credentials and captured session identifiers. Keep release checksums for the final bytes.
